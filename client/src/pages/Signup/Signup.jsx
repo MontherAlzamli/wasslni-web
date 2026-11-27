@@ -36,10 +36,9 @@ function Signup() {
         setErrMessage('الرجاء اختيار صورة');
         return;
       }
-      if (!user.lat) {
-        setErrMessage('الرجاء اختيار موقع على الخريطة');
-        return;
-      }
+      // Mapbox map may be unavailable; fall back to default Gaza coordinates
+      const chosenLat = user.lat || 31.5;
+      const chosenLng = user.lng || 34.47;
       if (isSeller === 'true') {
         isSeller = true;
       } else {
@@ -53,8 +52,8 @@ function Signup() {
         password,
         isSeller,
         img,
-        lat: user.lat,
-        lng: user.lng,
+        lat: chosenLat,
+        lng: chosenLng,
       });
       if (response.message === 'signup succeeded') {
         const userInfo = getUserInfo();

@@ -4,10 +4,15 @@ import * as dotenv from 'dotenv';
 
 dotenv.config();
 
-const client = new Twilio(process.env.TWILIO_ACCOUNT_SID, process.env.TWILIO_AUTH_TOKEN);
+const getClient = () => {
+  if (!process.env.TWILIO_ACCOUNT_SID || !process.env.TWILIO_AUTH_TOKEN) {
+    throw new Error('twilio not configured');
+  }
+  return new Twilio(process.env.TWILIO_ACCOUNT_SID, process.env.TWILIO_AUTH_TOKEN);
+};
 
 const sendSMS = (phoneNumber) => new Promise((resolve, reject) => {
-  client.verify
+  getClient().verify
     .services(process.env.TWILIO_VERIFY_SERVICES)
     .verifications.create({
       to: phoneNumber,

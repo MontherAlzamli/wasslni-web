@@ -13,9 +13,7 @@ services:
       - key: PORT
         value: 10000
       - key: DATABASE_URL
-        fromDatabase:
-          name: wasslni-db
-          property: connectionString
+        sync: false
       - key: PRIVATE_KEY
         generateValue: true
       - key: access_token_mapbox
@@ -26,6 +24,3 @@ services:
         sync: false
       - key: CLOUDINARY_API_SECRET
         sync: false
-databases:
-  - name: wasslni-db
-    plan: free

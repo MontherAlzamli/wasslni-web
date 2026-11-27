@@ -2,7 +2,7 @@
   "name": "client",
   "version": "0.1.0",
   "private": true,
-  "homepage": "/wasslni",
+  "homepage": "/",
   "dependencies": {
     "@testing-library/jest-dom": "^5.16.4",
     "@testing-library/react": "^13.1.1",
@@ -13,7 +13,6 @@
     "formik": "^2.2.9",
     "jwt-decode": "^3.1.2",
     "mapbox-gl": "^2.8.2",
-    "node-sass": "^7.0.1",
     "prop-types": "^15.8.1",
     "react": "^18.0.0",
     "react-bootstrap": "^2.3.0",
@@ -29,7 +28,8 @@
     "eslint-plugin-import": "^2.26.0",
     "eslint-plugin-jsx-a11y": "^6.5.1",
     "eslint-plugin-react": "^7.29.4",
-    "eslint-plugin-react-hooks": "^4.4.0"
+    "eslint-plugin-react-hooks": "^4.4.0",
+    "sass": "^1.69.0"
   },
   "scripts": {
     "start": "PORT=3002 react-scripts start",
@@ -38,9 +38,8 @@
     "eject": "react-scripts eject"
   },
   "devServer": {
-  "allowedHosts": "all"
-}
-,
+    "allowedHosts": "all"
+  },
   "proxy": "http://localhost:5000",
   "browserslist": {
     "production": [
@@ -54,7 +53,5 @@
       "last 1 safari version"
     ]
   },
-  "devDependencies": {
-    
-  }
+  "devDependencies": {}
 }

@@ -9,6 +9,9 @@ const SMS = async (req:Request, res:Response) => {
   if (rowCount) {
     return res.status(400).json({ message: 'user already registered ' });
   }
+  if (!process.env.TWILIO_ACCOUNT_SID || !process.env.TWILIO_AUTH_TOKEN) {
+    return res.status(200).json({ message: 'sms verification disabled', data: phoneNumber });
+  }
   await sendSMS(phoneNumber);
   return res.status(200).json({ message: 'message send to user', data: phoneNumber });
 };

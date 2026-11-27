@@ -24,7 +24,7 @@ const signUp = async (req:Request, res:Response) => {
     return res.status(201).cookie('token', token, {
       httpOnly: false,
     })
-      .json({ message: 'signup succeeded' });
+      .json({ message: 'signup succeeded', token });
   }
   return res.status(406).json({ message: 'your code does not match the code was send to your phone' });
 };

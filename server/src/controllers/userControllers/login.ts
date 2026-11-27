@@ -28,7 +28,7 @@ const login = async (req:Request, res:Response) => {
     .cookie('token', token, {
       httpOnly: false,
     })
-    .json({ message: 'login successfully' });
+    .json({ message: 'login successfully', token });
 };
 
 export default login;

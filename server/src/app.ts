@@ -32,6 +32,7 @@ app.get('/wasslni-server', (req, res) => {
 
 // Serve the React client build (same origin, no CORS needed for the website)
 const clientBuildPath = join(__dirname, '..', '..', 'client', 'build');
+app.get('/', (req, res) => res.redirect('/wasslni'));
 app.use(express.static(clientBuildPath));
 app.get('*', (req, res, next) => {
   if (req.path.startsWith('/api/')) return next();

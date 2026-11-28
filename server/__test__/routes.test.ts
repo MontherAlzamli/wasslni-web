@@ -85,7 +85,7 @@ describe('check route "api/v1/login', () => {
   test('should return 201 when we have a successfully user', (done) => {
     request(app)
       .post('/api/v1/login')
-      .send({ phoneNumber: '+970595421545', password: '123456' })
+      .send({ phoneNumber: '+970599000001', password: 'Demo1234' })
       .expect(201)
       .expect('Content-Type', /json/)
       .end((err) => {

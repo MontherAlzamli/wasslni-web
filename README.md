@@ -1,3 +1,5 @@
+> Note: Wasslni is a course graduation project (Code Academy Career Accelerator, Gaza Sky Geeks), built by a team of 4 early in our learning, as beginners. Credits below.
+
 <div id="top"></div>
 
 [![Contributors][contributors-shield]][contributors-url]
